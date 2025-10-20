@@ -1,0 +1,15 @@
+[package]
+name = "workspaces-ex"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Sub project
+subproject = { path = "./subproject" }
+build_script_ex = { path = "./build_script_ex" }
+single-thread_web_server = { path = "./single-thread_web_server" }
+patching_deps = { path = "./patching_deps" }
+num_cpus= { path = "./num_cpus" }
+[workspace]
+members = ["build_script_ex", "num_cpus", "patching_deps", "single-thread_web_server", "subproject"]
+exclude = ["rest-api"]
